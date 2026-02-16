@@ -1,0 +1,3016 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Greenary - Premium Indian pantry staples exported to the Middle East. Pure ghee, organic spices, cold-pressed oils, and authentic basmati rice.">
+    <meta name="keywords" content="premium ghee UAE, organic spices Saudi Arabia, cold-pressed oil Qatar, basmati rice GCC, Indian pantry staples Middle East">
+    <title>Greenary - Pure Origins. Elevated Taste. | Premium Indian Pantry for the Middle East</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --forest-green: #2E5E4E;
+            --cream: #F8F4E9;
+            --gold: #D4AF37;
+            --dark-green: #1a3a2f;
+            --light-gold: #e8d4a0;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+            color: var(--dark-green);
+            background: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 600;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(248, 244, 233, 0.98);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+        }
+        
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.15);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--forest-green);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .cart-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, #c99c2e 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .cart-btn:hover {
+            background: linear-gradient(135deg, #c99c2e 0%, var(--gold) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #d32f2f;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--forest-green);
+            cursor: pointer;
+        }
+        
+        /* Announcement Bar */
+        .announcement-bar {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
+            color: white;
+            text-align: center;
+            padding: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .announcement-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            to { left: 100%; }
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(46, 94, 78, 0.75) 0%, rgba(26, 58, 47, 0.85) 100%);
+            z-index: 2;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: white;
+            max-width: 1000px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 5.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.4);
+            opacity: 0;
+            transform: translateY(30px);
+            font-weight: 700;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--light-gold);
+            font-weight: 400;
+            letter-spacing: 3px;
+            opacity: 0;
+            transform: translateY(30px);
+            text-transform: uppercase;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            color: rgba(255,255,255,0.9);
+            opacity: 0;
+            transform: translateY(30px);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .cta-btn {
+            background: var(--gold);
+            color: white;
+            padding: 1.2rem 3.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.4s ease;
+            border: 2px solid var(--gold);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        .cta-btn:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.5);
+        }
+        
+        .cta-btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .cta-btn-secondary:hover {
+            background: white;
+            color: var(--forest-green);
+            box-shadow: 0 12px 35px rgba(255,255,255,0.3);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-indicator i {
+            color: white;
+            font-size: 2.5rem;
+            opacity: 0.9;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-8px); }
+        }
+        
+        /* Limited Offer Banner */
+        .limited-offer {
+            background: linear-gradient(135deg, #d32f2f 0%, #c6b028 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .limited-offer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: diagonal-move 20s linear infinite;
+        }
+        
+        @keyframes diagonal-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .limited-offer-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .limited-offer h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .countdown {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        .countdown-item {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Lifestyle Section */
+        .lifestyle-section {
+            background: white;
+            padding: 0;
+            position: relative;
+        }
+        
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+        }
+        
+        .lifestyle-item {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+        
+        .lifestyle-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .lifestyle-item:hover .lifestyle-image {
+            transform: scale(1.1);
+        }
+        
+        .lifestyle-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+            padding: 3rem 2rem;
+            color: white;
+        }
+        
+        .lifestyle-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+        
+        .lifestyle-description {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--forest-green);
+            font-weight: 700;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+        
+        /* Product Gallery Enhanced */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .product-card:hover::before {
+            opacity: 1;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.25);
+        }
+        
+        .product-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.15) rotate(2deg);
+        }
+        
+        .product-badge-group {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .product-tag {
+            background: var(--gold);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .product-tag.new {
+            background: #d32f2f;
+        }
+        
+        .product-tag.bestseller {
+            background: var(--forest-green);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(46, 94, 78, 0.95) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            z-index: 2;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-origin {
+            color: var(--light-gold);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .product-origin i {
+            font-size: 1.2rem;
+        }
+        
+        .product-features {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+        
+        .product-info {
+            padding: 2rem;
+        }
+        
+        .product-name {
+            font-size: 1.6rem;
+            color: var(--forest-green);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stars {
+            color: var(--gold);
+            font-size: 1rem;
+        }
+        
+        .rating-count {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .product-price-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .product-price {
+            font-size: 1.8rem;
+            color: var(--forest-green);
+            font-weight: 700;
+        }
+        
+        .product-price-old {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .product-discount {
+            background: #d32f2f;
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .certification-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        .certification-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.4rem 0.9rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            box-shadow: 0 4px 15px rgba(46, 94, 78, 0.3);
+        }
+        
+        .add-to-cart:hover {
+            background: linear-gradient(135deg, var(--gold) 0%, #c99c2e 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Story Section Enhanced */
+        .story-section {
+            background: linear-gradient(135deg, var(--cream) 0%, #f0ede4 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+        
+        .story-text h2 {
+            font-size: 3.5rem;
+            color: var(--forest-green);
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+        
+        .story-text p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        .story-image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .story-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+        }
+        
+        .story-image:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+        
+        .journey-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .journey-step {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 20px;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(50px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .journey-step:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2);
+        }
+        
+        .step-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--gold);
+            box-shadow: 0 10px 30px rgba(46, 94, 78, 0.3);
+        }
+        
+        .step-title {
+            font-size: 1.8rem;
+            color: var(--forest-green);
+            margin-bottom: 1rem;
+        }
+        
+        .step-description {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        
+        /* Video Testimonials Enhanced */
+        .testimonials {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .testimonials .section-title {
+            color: white;
+        }
+        
+        .testimonials .section-subtitle {
+            color: var(--light-gold);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.5s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .testimonial-video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .testimonial-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        .testimonial-video-wrapper:hover .play-button {
+            background: var(--gold);
+            transform: translate(-50%, -50%) scale(1.15);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+        }
+        
+        .author-info h4 {
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 0.2rem;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--light-gold);
+        }
+        
+        .testimonial-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.9);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-rating {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+        
+        /* Social Proof Section */
+        .social-proof {
+            background: white;
+            padding: 6rem 2rem;
+        }
+        
+        .social-proof-content {
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--forest-green);
+            font-weight: 600;
+        }
+        
+        .instagram-feed {
+            margin-top: 5rem;
+        }
+        
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .instagram-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .instagram-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .instagram-item:hover .instagram-image {
+            transform: scale(1.2);
+        }
+        
+        .instagram-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(46, 94, 78, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .instagram-item:hover .instagram-overlay {
+            opacity: 1;
+        }
+        
+        .instagram-likes {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        /* Recipe Ideas Section */
+        .recipe-section {
+            background: var(--cream);
+        }
+        
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .recipe-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.5s ease;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        
+        .recipe-image-wrapper {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .recipe-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .recipe-card:hover .recipe-image {
+            transform: scale(1.1);
+        }
+        
+        .recipe-time {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.95);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--forest-green);
+        }
+        
+        .recipe-info {
+            padding: 2rem;
+        }
+        
+        .recipe-title {
+            font-size: 1.6rem;
+            color: var(--forest-green);
+            margin-bottom: 1rem;
+        }
+        
+        .recipe-description {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .recipe-link {
+            color: var(--gold);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+        
+        .recipe-link:hover {
+            gap: 1rem;
+        }
+        
+        /* Products Section */
+        .products-section {
+            background: linear-gradient(135deg, #f5f5f5 0%, var(--cream) 100%);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 1rem 2.5rem;
+            background: white;
+            border: 2px solid var(--forest-green);
+            color: var(--forest-green);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--forest-green);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 94, 78, 0.3);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: white;
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+        
+        .contact-info {
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
+            border-radius: 20px;
+            color: white;
+        }
+        
+        .contact-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--gold);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+        
+        .contact-details h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-details p {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .contact-container {
+            background: var(--cream);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            color: var(--forest-green);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        }
+        
+        .form-error {
+            color: #d32f2f;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
+            color: white;
+            padding: 1.3rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(46, 94, 78, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--gold) 0%, #c99c2e 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            color: #4caf50;
+            margin-bottom: 1.5rem;
+        }
+        
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 5rem;
+        }
+        
+        .trust-badge {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+        }
+        
+        .trust-badge:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+        
+        .trust-badge i {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+        
+        .trust-badge h4 {
+            color: var(--forest-green);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+        
+        .trust-badge p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        /* Cart Modal Enhanced */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 500px;
+            height: 100vh;
+            background: white;
+            box-shadow: -10px 0 50px rgba(0,0,0,0.3);
+            z-index: 2000;
+            transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow-y: auto;
+        }
+        
+        .cart-modal.open {
+            right: 0;
+        }
+        
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1999;
+            display: none;
+        }
+        
+        .cart-overlay.open {
+            display: block;
+        }
+        
+        .cart-header {
+            padding: 2.5rem 2rem;
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-header h2 {
+            font-size: 1.8rem;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .close-cart:hover {
+            transform: rotate(90deg);
+        }
+        
+        .cart-items {
+            padding: 2rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 700;
+            color: var(--forest-green);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .cart-item-price {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #d32f2f;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-item-remove:hover {
+            transform: scale(1.2);
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #999;
+        }
+        
+        .cart-empty i {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.3;
+        }
+        
+        .cart-total {
+            padding: 2rem;
+            background: var(--cream);
+            border-top: 3px solid var(--gold);
+        }
+        
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            font-size: 1.15rem;
+        }
+        
+        .cart-total-row.total {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            padding-top: 1.5rem;
+            border-top: 2px solid #ddd;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold) 0%, #c99c2e 100%);
+            color: white;
+            padding: 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(46, 94, 78, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-green) 0%, #0d1f18 100%);
+            color: white;
+            padding: 5rem 2rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+        
+        .footer-section p {
+            line-height: 1.8;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .journey-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .recipe-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .lifestyle-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .story-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .instagram-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 85%;
+                height: 100vh;
+                background: var(--cream);
+                flex-direction: column;
+                padding: 6rem 2rem 2rem;
+                box-shadow: 5px 0 30px rgba(0,0,0,0.2);
+                transition: left 0.5s ease;
+                gap: 2rem;
+            }
+            
+            .nav-links.open {
+                left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .cta-group {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .journey-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .recipe-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .instagram-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .trust-badges {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-modal {
+                width: 100%;
+            }
+            
+            .countdown {
+                gap: 1rem;
+            }
+            
+            .countdown-item {
+                padding: 0.8rem 1rem;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 5rem 1.5rem;
+            }
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+        
+        /* Confetti Animation */
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            animation: confetti-fall 3s linear;
+            z-index: 9999;
+        }
+        
+        /* Loading Animation */
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        
+        .shimmer {
+            animation: shimmer 2s infinite;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background-size: 1000px 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <strong>🎉 GRAND OPENING OFFER:</strong> Get 25% OFF + FREE Shipping on Orders Above SAR 300 | Limited Time Only!
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 150'%3E%3Ctext x='10' y='100' font-family='Playfair Display' font-size='60' fill='%232E5E4E' font-weight='600'%3EGreenary%3C/text%3E%3Ctext x='10' y='130' font-family='Lato' font-size='12' fill='%232E5E4E' letter-spacing='2'%3EGREEN MAKES A MAN HEALTHY%3C/text%3E%3C/svg%3E" alt="Greenary Logo" class="logo">
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </li>
+            </ul>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="https://media.istockphoto.com/id/2169005950/video/4k-group-of-asian-elderly-women-having-breakfast-together-at-home.mp4?s=mp4-640x640-is&k=20&c=tI3O0IXdI1_UTUyjv0muPS7r3hwBirf8MTEmaATstc8=" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Pure Origins. Elevated Taste.</h1>
+            <p class="hero-subtitle">AUTHENTIC INDIAN PANTRY FOR THE DISCERNING PALATE</p>
+            <p class="hero-description">Discover the finest selection of artisanal ghee, cold-pressed oils, and heritage spices—crafted with tradition, delivered with excellence to your doorstep across the GCC.</p>
+            <div class="cta-group">
+                <a href="#products" class="cta-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    Shop Collection
+                </a>
+                <a href="#story" class="cta-btn cta-btn-secondary">
+                    <i class="fas fa-play-circle"></i>
+                    Watch Our Story
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Limited Time Offer -->
+    <div class="limited-offer">
+        <div class="limited-offer-content">
+            <h3>⏰ Limited Time Launch Offer</h3>
+            <p>Get 25% OFF your first order + FREE premium recipe book!</p>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">23</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">59</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">45</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lifestyle Grid -->
+    <section class="lifestyle-section">
+        <div class="lifestyle-grid">
+            <div class="lifestyle-item">
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&q=80" alt="Chef preparing food" class="lifestyle-image">
+                <div class="lifestyle-overlay">
+                    <h3 class="lifestyle-title">Trusted by Chefs</h3>
+                    <p class="lifestyle-description">Michelin-starred kitchens across Saudi Arabia and Riyadh choose Greenary for uncompromising quality</p>
+                </div>
+            </div>
+            <div class="lifestyle-item">
+                <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1200&q=80" alt="Family breakfast" class="lifestyle-image">
+                <div class="lifestyle-overlay">
+                    <h3 class="lifestyle-title">Family Wellness</h3>
+                    <p class="lifestyle-description">Pure, traceable ingredients that nourish generations—from grandparents to grandchildren</p>
+                </div>
+            </div>
+            <div class="lifestyle-item">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80" alt="Healthy cooking" class="lifestyle-image">
+                <div class="lifestyle-overlay">
+                    <h3 class="lifestyle-title">Culinary Excellence</h3>
+                    <p class="lifestyle-description">Transform everyday meals into extraordinary experiences with authentic Indian flavors</p>
+                </div>
+            </div>
+            <div class="lifestyle-item">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80" alt="Organic ingredients" class="lifestyle-image">
+                <div class="lifestyle-overlay">
+                    <h3 class="lifestyle-title">Farm to Table</h3>
+                    <p class="lifestyle-description">Direct partnerships with organic farms ensure the purest, most flavorful ingredients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products">
+        <h2 class="section-title">Our Premium Collection</h2>
+        <p class="section-subtitle">Hand-selected treasures from India's finest farms and artisanal producers. Each product tells a story of heritage, purity, and uncompromising quality.</p>
+        
+        <div class="product-grid">
+            <!-- Product 1: Golden Ghee -->
+            <div class="product-card" data-category="oils">
+                <div class="product-image-wrapper">
+                    <img src="ghee.png" alt="Premium Golden Ghee" class="product-image">
+                    <div class="product-badge-group">
+                        <span class="product-tag bestseller">BESTSELLER</span>
+                        <span class="product-tag">ORGANIC</span>
+                    </div>
+                    <div class="product-overlay">
+                        <p class="product-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Himalayan Grass-Fed Cows
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-badge"><i class="fas fa-leaf"></i> 100% Pure</span>
+                            <span class="feature-badge"><i class="fas fa-vial"></i> Lab Tested</span>
+                            <span class="feature-badge"><i class="fas fa-fire"></i> Traditional Method</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name"> Himalayan Ghee</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(342 reviews)</span>
+                    </div>
+                    <div class="product-price-wrapper">
+                        <span class="product-price">SAR 89.00</span>
+                        <span class="product-price-old">SAR 119.00</span>
+                        <span class="product-discount">25% OFF</span>
+                    </div>
+                    <div class="certification-badges">
+                        <span class="certification-badge"><i class="fas fa-certificate"></i> Halal</span>
+                        <span class="certification-badge"><i class="fas fa-leaf"></i> Organic</span>
+                        <span class="certification-badge"><i class="fas fa-shield-alt"></i> GCC Approved</span>
+                    </div>
+                    <button class="add-to-cart" data-product="Golden Himalayan Ghee" data-price="89.00" data-image="https://images.unsplash.com/photo-1628527304948-06157ee3c8a6?w=600&q=80">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 2: Ginger Paste -->
+            <div class="product-card" data-category="spices">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?w=600&q=80" alt="Fresh Ginger Paste" class="product-image">
+                    <div class="product-badge-group">
+                        <span class="product-tag new">NEW</span>
+                    </div>
+                    <div class="product-overlay">
+                        <p class="product-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Kerala Fresh Harvest
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-badge"><i class="fas fa-snowflake"></i> Cold-Pressed</span>
+                            <span class="feature-badge"><i class="fas fa-ban"></i> No Additives</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Royal Ginger Paste</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(198 reviews)</span>
+                    </div>
+                    <div class="product-price-wrapper">
+                        <span class="product-price">SAR 45.00</span>
+                        <span class="product-price-old">SAR 60.00</span>
+                        <span class="product-discount">25% OFF</span>
+                    </div>
+                    <div class="certification-badges">
+                        <span class="certification-badge"><i class="fas fa-certificate"></i> Halal</span>
+                        <span class="certification-badge"><i class="fas fa-vial"></i> Lab Certified</span>
+						<span class="certification-badge"><i class="fas fa-shield-alt"></i> GCC Approved</span>
+                    </div>
+                    <button class="add-to-cart" data-product="Royal Ginger Paste" data-price="45.00" data-image="https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?w=600&q=80">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 3: Malt Powder -->
+            <div class="product-card" data-category="staples">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80" alt="Heritage Malt Powder" class="product-image">
+                    <div class="product-badge-group">
+                        <span class="product-tag">ENERGY BOOST</span>
+                    </div>
+                    <div class="product-overlay">
+                        <p class="product-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Punjab Premium Barley
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-badge"><i class="fas fa-mortar-pestle"></i> Artisanal</span>
+                            <span class="feature-badge"><i class="fas fa-bolt"></i> Natural Energy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name"> Malt Powder</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(267 reviews)</span>
+                    </div>
+                    <div class="product-price-wrapper">
+                        <span class="product-price">SAR 55.00</span>
+                        <span class="product-price-old">SAR 73.00</span>
+                        <span class="product-discount">25% OFF</span>
+                    </div>
+                    <div class="certification-badges">
+                        <span class="certification-badge"><i class="fas fa-shield-alt"></i> GCC Approved</span>
+                        <span class="certification-badge"><i class="fas fa-heart"></i> Natural</span>
+						<span class="certification-badge"><i class="fas fa-shield-alt"></i> Home Made</span>
+                    </div>
+                    <button class="add-to-cart" data-product="Heritage Malt Powder" data-price="55.00" data-image="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 4: Coconut Oil -->
+            <div class="product-card" data-category="oils">
+                <div class="product-image-wrapper">
+                    <img src="co-oil.jpg" alt="Virgin Coconut Oil" class="product-image">
+                    <div class="product-badge-group">
+                        <span class="product-tag bestseller">BESTSELLER</span>
+                        <span class="product-tag">VIRGIN</span>
+                    </div>
+                    <div class="product-overlay">
+                        <p class="product-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Kerala Coastal Estates
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-badge"><i class="fas fa-snowflake"></i> Cold-Pressed</span>
+                            <span class="feature-badge"><i class="fas fa-leaf"></i> Organic</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Pure Coconut Oil</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(456 reviews)</span>
+                    </div>
+                    <div class="product-price-wrapper">
+                        <span class="product-price">SAR 65.00</span>
+                        <span class="product-price-old">SAR 87.00</span>
+                        <span class="product-discount">25% OFF</span>
+                    </div>
+                    <div class="certification-badges">
+                        <span class="certification-badge"><i class="fas fa-leaf"></i> Organic</span>
+                        <span class="certification-badge"><i class="fas fa-certificate"></i> Halal</span>
+						<span class="certification-badge"><i class="fas fa-shield-alt"></i> GCC Approved</span>
+                    </div>
+                    <button class="add-to-cart" data-product="Pure Virgin Coconut Oil" data-price="65.00" data-image="co-oil.jpg">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 5: Basmati Rice -->
+            <div class="product-card" data-category="staples">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80" alt="Aged Basmati Rice" class="product-image">
+                    <div class="product-badge-group">
+                        <span class="product-tag">AGED 2 YEARS</span>
+                    </div>
+                    <div class="product-overlay">
+                        <p class="product-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Himalayan Foothills
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-badge"><i class="fas fa-award"></i> Premium Grade</span>
+                            <span class="feature-badge"><i class="fas fa-gem"></i> Extra Long</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Royal Aged Basmati Rice</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(523 reviews)</span>
+                    </div>
+                    <div class="product-price-wrapper">
+                        <span class="product-price">SAR 95.00</span>
+                        <span class="product-price-old">SAR 127.00</span>
+                        <span class="product-discount">25% OFF</span>
+                    </div>
+                    <div class="certification-badges">
+                        <span class="certification-badge"><i class="fas fa-award"></i> Premium</span>
+                        <span class="certification-badge"><i class="fas fa-leaf"></i> Organic</span>
+						<span class="certification-badge"><i class="fas fa-shield-alt"></i> GCC Approved</span>
+                    </div>
+                    <button class="add-to-cart" data-product="Royal Aged Basmati" data-price="95.00" data-image="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 6: Spice Blend -->
+            <div class="product-card" data-category="spices">
+                <div class="product-image-wrapper">
+                    <img src="masala.jpg" alt="Artisan Spice Blend" class="product-image">
+                    <div class="product-badge-group">
+                        <span class="product-tag">CHEF'S CHOICE</span>
+                    </div>
+                    <div class="product-overlay">
+                        <p class="product-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Traditional Blend Recipe
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-badge"><i class="fas fa-hands"></i> Hand-Blended</span>
+                            <span class="feature-badge"><i class="fas fa-fire"></i> Fresh Ground</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Artisan Masala Collection</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(389 reviews)</span>
+                    </div>
+                    <div class="product-price-wrapper">
+                        <span class="product-price">SAR 75.00</span>
+                        <span class="product-price-old">SAR 100.00</span>
+                        <span class="product-discount">25% OFF</span>
+                    </div>
+                    <div class="certification-badges">
+                        <span class="certification-badge"><i class="fas fa-fire"></i> Fresh Ground</span>
+                        <span class="certification-badge"><i class="fas fa-certificate"></i> Halal</span>
+						<span class="certification-badge"><i class="fas fa-shield-alt"></i> GCC Approved</span>
+                    </div>
+                    <button class="add-to-cart" data-product="Artisan Masala Collection" data-price="75.00" data-image="masala.jpg">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 7: Turmeric Powder -->
+            <div class="product-card" data-category="spices">
+                <div class="product-image-wrapper">
+                    <img src="turmeric.jpg" alt="Golden Turmeric" class="product-image">
+                    <div class="product-badge-group">
+                        <span class="product-tag new">NEW</span>
+                        <span class="product-tag">HIGH CURCUMIN</span>
+                    </div>
+                    <div class="product-overlay">
+                        <p class="product-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Organic Telangana Farms
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-badge"><i class="fas fa-leaf"></i> 6% Curcumin</span>
+                            <span class="feature-badge"><i class="fas fa-vial"></i> Lab Tested</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Golden Turmeric Powder</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(234 reviews)</span>
+                    </div>
+                    <div class="product-price-wrapper">
+                        <span class="product-price">SAR 38.00</span>
+                        <span class="product-price-old">SAR 51.00</span>
+                        <span class="product-discount">25% OFF</span>
+                    </div>
+                    <div class="certification-badges">
+                        <span class="certification-badge"><i class="fas fa-leaf"></i> Organic</span>
+                        <span class="certification-badge"><i class="fas fa-flask"></i> High Potency</span>
+						<span class="certification-badge"><i class="fas fa-shield-alt"></i> GCC Approved</span>
+                    </div>
+                    <button class="add-to-cart" data-product="Golden Turmeric Powder" data-price="38.00" data-image="turmeric.jpg">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 8: Mustard Oil -->
+            <div class="product-card" data-category="oils">
+                <div class="product-image-wrapper">
+                    <img src="oil.jpg" alt="Cold-Pressed Mustard Oil" class="product-image">
+                    <div class="product-badge-group">
+                        <span class="product-tag">COLD-PRESSED</span>
+                    </div>
+                    <div class="product-overlay">
+                        <p class="product-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Punjab Mustard Fields
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-badge"><i class="fas fa-snowflake"></i> Cold-Pressed</span>
+                            <span class="feature-badge"><i class="fas fa-heartbeat"></i> Heart Healthy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Premium Mustard Oil</h3>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(178 reviews)</span>
+                    </div>
+                    <div class="product-price-wrapper">
+                        <span class="product-price">SAR 52.00</span>
+                        <span class="product-price-old">SAR 69.00</span>
+                        <span class="product-discount">25% OFF</span>
+                    </div>
+                    <div class="certification-badges">
+                        <span class="certification-badge"><i class="fas fa-certificate"></i> Halal</span>
+                        <span class="certification-badge"><i class="fas fa-leaf"></i> Organic</span>
+						<span class="certification-badge"><i class="fas fa-shield-alt"></i> GCC Approved</span>
+                    </div>
+                    <button class="add-to-cart" data-product="Premium Mustard Oil" data-price="52.00" data-image="oil.jpg">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section" id="story">
+        <div class="story-content">
+            <div class="story-text">
+                <h2>From Farm to Your Table</h2>
+                <p>We were thousands of miles from home but it was the taste of something missing that brought us back to our roots.</p>
+                <p>While building careers abroad, we noticed a quiet truth: the Indian pantry staples we grew up with golden ghee, fragrant spices, smooth ginger paste were either unavailable or compromised by additives, poor sourcing, or industrial processing. What was once pure, vibrant, and nourishing had become generic, distant from its essence.</p>
+                <p>So we made a simple decision: bring the real thing back not just for us, but for everyone who values authenticity.</p>
+				                <p>We returned to India not as exporters, but as curators. We visited farms, met producers, and tasted batches until we found partners who shared our obsession: no shortcuts, no fillers, no compromises. Only single origin ingredients, cold-processed at peak freshness, packed with care, and shipped with integrity.</p>
+								                <p>Greenary isn’t a brand we built it’s a standard we refused to lower.</p>
+												         <p>Today, every jar, bottle, and pouch carries that promise:</p>
+<p>Pure. Natural. Unchanged.
+From our hands to your table exactly as nature intended..</p>
+            </div>
+            <div class="story-image-grid">
+                <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=500&q=80" alt="Farmer harvesting" class="story-image">
+                <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=500&q=80" alt="Traditional processing" class="story-image">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Quality testing" class="story-image">
+                <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=500&q=80" alt="Artisan packaging" class="story-image">
+            </div>
+        </div>
+        
+        <h2 class="section-title" style="margin-top: 5rem;">Our Journey of Excellence</h2>
+        <p class="section-subtitle">Every product passes through our rigorous 3-stage quality assurance</p>
+        
+        <div class="journey-steps">
+            <div class="journey-step">
+                <div class="step-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3 class="step-title">Ethical Sourcing</h3>
+                <p class="step-description">Direct partnerships with 200+ certified organic farms across India. Fair trade practices ensure farmers earn 40% more than market rates while we maintain complete supply chain transparency.</p>
+            </div>
+            
+            <div class="journey-step">
+                <div class="step-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h3 class="step-title">Triple Testing</h3>
+                <p class="step-description">Independent lab analysis for purity, potency, and safety. Every batch undergoes 23 quality checkpoints including pesticide screening, heavy metal detection, and microbial testing.</p>
+            </div>
+            
+            <div class="journey-step">
+                <div class="step-icon">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <h3 class="step-title">Premium Packaging</h3>
+                <p class="step-description">Amber glass jars and food-grade containers preserve freshness while minimizing environmental impact. Temperature-controlled shipping ensures your products arrive in perfect condition.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">Loved by Professionals & Families</h2>
+        <p class="section-subtitle">Join thousands of satisfied customers across the GCC who've made Greenary their trusted pantry partner</p>
+        
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-video-wrapper">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80" alt="Chef Ahmed Testimonial" class="testimonial-thumbnail">
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Chef Ahmed" class="author-avatar">
+                    <div class="author-info">
+                        <h4>Chef Ahmed Al-Mansoori</h4>
+                        <p>Executive Chef, Riyadh</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">"The quality of Greenary's ghee is unparalleled. I've been using it in my restaurant for two years, and guests consistently notice the difference in flavor depth and richness."</p>
+                <div class="testimonial-rating">★★★★★</div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-video-wrapper">
+                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&q=80" alt="Dr. Fatima Testimonial" class="testimonial-thumbnail">
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Dr. Fatima" class="author-avatar">
+                    <div class="author-info">
+                        <h4>Dr. Fatima Zahra</h4>
+                        <p>Clinical Nutritionist, Riyadh</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">"As a nutritionist, I'm extremely particular about what I recommend. Greenary's cold-pressed oils maintain their nutritional integrity unlike anything else available in the GCC market."</p>
+                <div class="testimonial-rating">★★★★★</div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-video-wrapper">
+                    <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=600&q=80" alt="Aisha Testimonial" class="testimonial-thumbnail">
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Aisha Rahman" class="author-avatar">
+                    <div class="author-info">
+                        <h4>Aisha Rahman</h4>
+                        <p>Wellness Influencer, Qatar</p>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Authenticity you can actually taste! Their spice blends remind me of my grandmother's kitchen in Kerala—pure, potent, and perfectly balanced. My followers are obsessed!"</p>
+                <div class="testimonial-rating">★★★★★</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="social-proof-content">
+            <h2 class="section-title">Trusted by Thousands</h2>
+            <p class="section-subtitle">Join our growing community of health-conscious families and professional chefs</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">15,000+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">5-Star Reviews</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Partner Farms</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Premium Products</div>
+                </div>
+            </div>
+            
+            <div class="instagram-feed">
+                <h3 class="section-title" style="font-size: 2.5rem;">Share Your #GreenaryMoments</h3>
+                <div class="instagram-grid">
+                    <div class="instagram-item">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&q=80" alt="Customer photo" class="instagram-image">
+                        <div class="instagram-overlay">
+                            <span class="instagram-likes"><i class="fas fa-heart"></i> 2.3K</span>
+                        </div>
+                    </div>
+                    <div class="instagram-item">
+                        <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=300&q=80" alt="Customer photo" class="instagram-image">
+                        <div class="instagram-overlay">
+                            <span class="instagram-likes"><i class="fas fa-heart"></i> 1.8K</span>
+                        </div>
+                    </div>
+                    <div class="instagram-item">
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=300&q=80" alt="Customer photo" class="instagram-image">
+                        <div class="instagram-overlay">
+                            <span class="instagram-likes"><i class="fas fa-heart"></i> 3.1K</span>
+                        </div>
+                    </div>
+                    <div class="instagram-item">
+                        <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=300&q=80" alt="Customer photo" class="instagram-image">
+                        <div class="instagram-overlay">
+                            <span class="instagram-likes"><i class="fas fa-heart"></i> 2.7K</span>
+                        </div>
+                    </div>
+                    <div class="instagram-item">
+                        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=300&q=80" alt="Customer photo" class="instagram-image">
+                        <div class="instagram-overlay">
+                            <span class="instagram-likes"><i class="fas fa-heart"></i> 1.9K</span>
+                        </div>
+                    </div>
+                    <div class="instagram-item">
+                        <img src="https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=300&q=80" alt="Customer photo" class="instagram-image">
+                        <div class="instagram-overlay">
+                            <span class="instagram-likes"><i class="fas fa-heart"></i> 2.5K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipe Ideas -->
+    <section class="recipe-section">
+        <h2 class="section-title">Culinary Inspiration</h2>
+        <p class="section-subtitle">Discover authentic recipes that showcase the versatility of our premium ingredients</p>
+        
+        <div class="recipe-grid">
+            <div class="recipe-card">
+                <div class="recipe-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Golden Biryani Recipe" class="recipe-image">
+                    <div class="recipe-time">
+                        <i class="fas fa-clock"></i> 45 min
+                    </div>
+                </div>
+                <div class="recipe-info">
+                    <h3 class="recipe-title">Himalayan Ghee Biryani</h3>
+                    <p class="recipe-description">Fragrant basmati rice layered with aromatic spices and finished with a drizzle of golden ghee for that authentic restaurant flavor.</p>
+                    <a href="#" class="recipe-link">View Recipe <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="recipe-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&q=80" alt="Turmeric Latte" class="recipe-image">
+                    <div class="recipe-time">
+                        <i class="fas fa-clock"></i> 10 min
+                    </div>
+                </div>
+                <div class="recipe-info">
+                    <h3 class="recipe-title">Golden Turmeric Latte</h3>
+                    <p class="recipe-description">Wellness in a cup—creamy, anti-inflammatory goodness using our high-curcumin turmeric and coconut oil for maximum absorption.</p>
+                    <a href="#" class="recipe-link">View Recipe <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="recipe-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&q=80" alt="Ginger Chutney" class="recipe-image">
+                    <div class="recipe-time">
+                        <i class="fas fa-clock"></i> 20 min
+                    </div>
+                </div>
+                <div class="recipe-info">
+                    <h3 class="recipe-title">Spicy Ginger Chutney</h3>
+                    <p class="recipe-description">A fiery condiment that transforms any meal. Made with our fresh ginger paste and artisan masala blend for authentic South Indian flavor.</p>
+                    <a href="#" class="recipe-link">View Recipe <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">Have questions? Our team is here to help you discover the perfect products for your kitchen</p>
+        
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Let's Connect</h3>
+                <p>Whether you're a professional chef looking for bulk orders or a home cook seeking authentic ingredients, we're here to serve you.</p>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <p>+966 05 XXX XXXX</p>
+                        <p>+966 05 XXX XXXX</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p>hello@greenary.com</p>
+                        <p>orders@greenary.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Location</h4>
+                        <p>Riyadh, Saudi Arabia</p>
+                        <p>Serving all GCC countries</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                        <span class="form-error" id="nameError">Please enter your name</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="form-error" id="emailError">Please enter a valid email</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country">Country *</label>
+                        <select id="country" name="country" required>
+                            <option value="">Select your country</option>
+                            <option value="UAE">United Arab Emirates</option>
+                            <option value="Saudi Arabia">Saudi Arabia</option>
+                            <option value="Qatar">Qatar</option>
+                            <option value="Kuwait">Kuwait</option>
+                            <option value="Bahrain">Bahrain</option>
+                            <option value="Oman">Oman</option>
+                        </select>
+                        <span class="form-error" id="countryError">Please select a country</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <span class="form-error" id="messageError">Please enter your message</span>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+                
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Thank You!</h3>
+                    <p>Your message has been received. We'll respond within 24 hours.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="trust-badges">
+            <div class="trust-badge">
+                <i class="fas fa-shield-check"></i>
+                <h4>GCC-Compliant Packaging</h4>
+                <p>All products meet SAMA standards and regulatory requirements across the Gulf region</p>
+            </div>
+            
+            <div class="trust-badge">
+                <i class="fas fa-truck-loading"></i>
+                <h4>Temperature-Controlled Shipping</h4>
+                <p>Guaranteed freshness on arrival with our specialized cold-chain logistics</p>
+            </div>
+            
+            <div class="trust-badge">
+                <i class="fas fa-clipboard-check"></i>
+                <h4>100% Traceable Sourcing</h4>
+                <p>Every jar includes farm-to-table traceability with QR code verification</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-bag"></i> Your Cart</h2>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Your cart is empty</p>
+                <p style="font-size: 0.9rem; margin-top: 1rem; color: #999;">Start adding premium products to your cart!</p>
+            </div>
+        </div>
+        
+        <div class="cart-total" id="cartTotal" style="display: none;">
+            <div class="cart-total-row">
+                <span>Subtotal:</span>
+                <span id="subtotal">SAR 0.00</span>
+            </div>
+            <div class="cart-total-row">
+                <span>Shipping:</span>
+                <span id="shippingCost">FREE</span>
+            </div>
+            <div class="cart-total-row">
+                <span style="color: #4caf50;">Discount (25%):</span>
+                <span id="discount" style="color: #4caf50;">-SAR 0.00</span>
+            </div>
+            <div class="cart-total-row total">
+                <span>Total:</span>
+                <span id="total">SAR 0.00</span>
+            </div>
+            <button class="checkout-btn"><i class="fas fa-lock"></i> Secure Checkout</button>
+            <p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: #999;">
+                <i class="fas fa-shipping-fast"></i> FREE shipping on orders above SAR 300
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Greenary</h3>
+                <p>Premium Indian pantry staples, ethically sourced from certified organic farms and delivered with care to your doorstep across the Middle East.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#products"><i class="fas fa-chevron-right"></i> Our Products</a></li>
+                    <li><a href="#story"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+                    <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Customer Reviews</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Information</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Shop by Category</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Oils & Ghee</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Spices & Blends</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Rice & Grains</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Pastes & Sauces</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Gift Sets</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-envelope"></i> hello@greenary.com</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> +966 5 XXX XXXX</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Riyadh, Saudi Arabia</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM GST</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Greenary. All rights reserved. | <a href="#" style="color: rgba(255,255,255,0.6);">Privacy Policy</a> | <a href="#" style="color: rgba(255,255,255,0.6);">Terms & Conditions</a> | <a href="#" style="color: rgba(255,255,255,0.6);">Return Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Cart functionality
+        let cart = [];
+        
+        // Countdown Timer
+        function startCountdown() {
+            const countdownDate = new Date().getTime() + (24 * 60 * 60 * 1000); // 24 hours from now
+            
+            const timer = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+                
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                
+                if (distance < 0) {
+                    clearInterval(timer);
+                    document.getElementById('hours').textContent = "00";
+                    document.getElementById('minutes').textContent = "00";
+                    document.getElementById('seconds').textContent = "00";
+                }
+            }, 1000);
+        }
+        
+        startCountdown();
+        
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuToggle.querySelector('i').classList.add('fa-bars');
+                menuToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Hero animations
+        gsap.to('.hero h1', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            delay: 0.3,
+            ease: 'power3.out'
+        });
+        
+        gsap.to('.hero-subtitle', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            delay: 0.6,
+            ease: 'power3.out'
+        });
+        
+        gsap.to('.hero-description', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            delay: 0.9,
+            ease: 'power3.out'
+        });
+        
+        gsap.to('.cta-group', {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            delay: 1.2,
+            ease: 'power3.out'
+        });
+        
+        // Journey steps animation
+        gsap.utils.toArray('.journey-step').forEach((step, i) => {
+            gsap.to(step, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: i * 0.2,
+                scrollTrigger: {
+                    trigger: step,
+                    start: 'top 85%',
+                }
+            });
+        });
+        
+        // Product cards animations
+        gsap.utils.toArray('.product-card').forEach((card, i) => {
+            gsap.from(card, {
+                opacity: 0,
+                y: 50,
+                duration: 0.6,
+                delay: i * 0.1,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 90%',
+                }
+            });
+        });
+        
+        // Add to cart functionality
+        const addToCartBtns = document.querySelectorAll('.add-to-cart');
+        const cartBtn = document.getElementById('cartBtn');
+        const cartModal = document.getElementById('cartModal');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeCart = document.getElementById('closeCart');
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        
+        addToCartBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productName = this.dataset.product;
+                const productPrice = parseFloat(this.dataset.price);
+                const productImage = this.dataset.image;
+                
+                addToCart({ name: productName, price: productPrice, image: productImage });
+                
+                // Animation
+                gsap.to(this, {
+                    scale: 0.95,
+                    duration: 0.1,
+                    yoyo: true,
+                    repeat: 1,
+                    ease: 'power2.inOut'
+                });
+                
+                // Show success feedback
+                const icon = this.querySelector('i');
+                icon.classList.remove('fa-shopping-cart');
+                icon.classList.add('fa-check');
+                setTimeout(() => {
+                    icon.classList.remove('fa-check');
+                    icon.classList.add('fa-shopping-cart');
+                }, 1000);
+            });
+        });
+        
+        function addToCart(product) {
+            cart.push(product);
+            updateCart();
+            
+            // Animate cart count
+            gsap.to(cartCount, {
+                scale: 1.4,
+                duration: 0.2,
+                yoyo: true,
+                repeat: 1,
+                ease: 'power2.inOut'
+            });
+        }
+        
+        function updateCart() {
+            cartCount.textContent = cart.length;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                        <p style="font-size: 0.9rem; margin-top: 1rem; color: #999;">Start adding premium products to your cart!</p>
+                    </div>
+                `;
+                cartTotal.style.display = 'none';
+            } else {
+                cartItems.innerHTML = '';
+                let subtotal = 0;
+                
+                cart.forEach((item, index) => {
+                    subtotal += item.price;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">SAR ${item.price.toFixed(2)}</div>
+                        </div>
+                        <button class="cart-item-remove" data-index="${index}">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+                
+                // Add remove functionality
+                document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.dataset.index);
+                        cart.splice(index, 1);
+                        updateCart();
+                    });
+                });
+                
+                const discount = subtotal * 0.25; // 25% discount
+                const shipping = subtotal >= 300 ? 0 : 25;
+                const total = subtotal - discount + shipping;
+                
+                document.getElementById('subtotal').textContent = `SAR ${subtotal.toFixed(2)}`;
+                document.getElementById('discount').textContent = `-SAR ${discount.toFixed(2)}`;
+                document.getElementById('shippingCost').textContent = shipping === 0 ? 'FREE' : `SAR ${shipping.toFixed(2)}`;
+                document.getElementById('total').textContent = `SAR ${total.toFixed(2)}`;
+                cartTotal.style.display = 'block';
+            }
+        }
+        
+        cartBtn.addEventListener('click', () => {
+            cartModal.classList.add('open');
+            cartOverlay.classList.add('open');
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartModal.classList.remove('open');
+            cartOverlay.classList.remove('open');
+        });
+        
+        cartOverlay.addEventListener('click', () => {
+            cartModal.classList.remove('open');
+            cartOverlay.classList.remove('open');
+        });
+        
+        // Contact form validation and submission
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            // Validate name
+            const name = document.getElementById('name');
+            if (name.value.trim() === '') {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('nameError').style.display = 'none';
+            }
+            
+            // Validate email
+            const email = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('emailError').style.display = 'none';
+            }
+            
+            // Validate country
+            const country = document.getElementById('country');
+            if (country.value === '') {
+                document.getElementById('countryError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('countryError').style.display = 'none';
+            }
+            
+            // Validate message
+            const message = document.getElementById('message');
+            if (message.value.trim() === '') {
+                document.getElementById('messageError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('messageError').style.display = 'none';
+            }
+            
+            if (isValid) {
+                // Hide form and show success message
+                contactForm.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // Confetti animation
+                createConfetti();
+                
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    contactForm.reset();
+                    contactForm.style.display = 'block';
+                    successMessage.style.display = 'none';
+                }, 3000);
+            }
+        });
+        
+        function createConfetti() {
+            const colors = ['#D4AF37', '#2E5E4E', '#F8F4E9', '#d32f2f'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.top = '-10px';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Lazy loading images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('img').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>
